@@ -21,3 +21,13 @@ Troubleshooting
 
 Smoothing fix
 Use a fresh extraction of this revision so Unreal imports the new FBX files. Keep any existing work separately. The builder checks for smoothing data before loading geometry. For support, open Window > Output Log and filter for LogPython. Alternatively type bash followed by a space in Terminal, drag Mac/diagnose.sh into the window and press Return. Review the excerpt before sharing. This script reads only the project's log and sends nothing.
+
+Local Codex editor controls (optional)
+Open this folder in Codex on your Mac as a local project. In the running Ouchverse Unreal Editor use Tools > Execute Python Script > Content/Python/ouch_control.py once per session. Keep a perspective viewport visible and exit Play mode. From this folder the local agent can run:
+  python3 Mac/editor.py status
+  python3 Mac/editor.py view "Observatory view"
+  python3 Mac/editor.py select "Table glow"
+  python3 Mac/editor.py light "Table glow" 35
+  python3 Mac/editor.py screenshot
+  python3 Mac/editor.py stop
+Use the actual actor labels from status. View copies camera position and rotation. Light changes are undoable and unsaved. Screenshot prints a local PNG path. The bridge accepts these fixed operations through Saved/OuchControl, so use it in a trusted local folder. No network service or remote shell is required. Close the editor or run stop to disable. The bridge does not load maps or build the habitat automatically.
