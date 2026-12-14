@@ -18,3 +18,6 @@ Troubleshooting
 - If only newer engine versions are available, try one on a fresh extracted copy. Its importer APIs may differ. Keep the original zip.
 - The builder deliberately avoids overwriting existing assets. After a partial import, preserve the folder and use a newly extracted copy for a retry. Share the first Python error if import fails.
 - Standard shadows, temporal AA and screen-space reflections replace heavier settings. No Lumen, Nanite, hardware ray tracing, virtual shadow maps or OpenXR are needed. No Unreal Editor or Mac was available in the build environment. Local launch and frame rate remain unverified.
+
+Smoothing fix
+Use a fresh extraction of this revision so Unreal imports the new FBX files. Keep any existing work separately. The builder checks for smoothing data before loading geometry. For support, open Window > Output Log and filter for LogPython. Alternatively type bash followed by a space in Terminal, drag Mac/diagnose.sh into the window and press Return. Review the excerpt before sharing. This script reads only the project's log and sends nothing.

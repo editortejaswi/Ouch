@@ -1,6 +1,6 @@
 """Execute via Tools > Execute Python Script in an empty UE5 editor session."""
 from pathlib import Path
-import json
+import json, traceback
 import unreal as u
 src=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))/'SourceArt'
 scene=json.loads((src/'scene.json').read_text())
@@ -16,6 +16,7 @@ def require(value,msg):
     return value
 
 def load(file,folder,kind):
+    u.log('Ouchverse importing '+file.name)
     task=u.AssetImportTask()
     for k,v in dict(filename=str(file),destination_path=root+'/'+folder,automated=True,save=True,replace_existing=False).items():
         task.set_editor_property(k,v)
@@ -28,6 +29,7 @@ def load(file,folder,kind):
         opt.set_editor_property('import_textures',False)
         data=opt.get_editor_property('static_mesh_import_data')
         data.set_editor_property('combine_meshes',True)
+        data.set_editor_property('normal_import_method',u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
         try:
             data.set_editor_property('generate_lightmap_u_vs',False)
         except Exception:
@@ -53,7 +55,17 @@ def shader(key,params):
     if params['glass']:
         m.set_editor_property('blend_mode',u.BlendMode.BLEND_TRANSLUCENT)
         m.set_editor_property('translucency_lighting_mode',u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
-        number('OPACITY',.065 if key=='Hull' else .18,510)
+        # Clear head-on, more reflective and visible at grazing angles.
+        try:
+            edge=node(u.MaterialExpressionFresnel,530,exponent=4.8,base_reflect_fraction=.04)
+            opacity=node(u.MaterialExpressionLinearInterpolate,740,
+                         const_a=.025 if key=='Hull' else .09,
+                         const_b=.38 if key=='Hull' else .58)
+            require(lib.connect_material_expressions(edge,'',opacity,'Alpha'),'Glass edge connection')
+            wire(opacity,'OPACITY')
+        except Exception as exc:
+            u.log_warning('Using constant glass opacity: '+str(exc))
+            number('OPACITY',.065 if key=='Hull' else .18,510)
     hair='ponytail' in key
     if hair:m.set_editor_property('blend_mode',u.BlendMode.BLEND_MASKED)
     m.set_editor_property('two_sided',True)
@@ -81,7 +93,12 @@ def spawn(cls,label,where=origin):
 def build():
     editor=u.get_editor_subsystem(u.UnrealEditorSubsystem)
     u.SystemLibrary.execute_console_command(editor.get_editor_world(),'Interchange.FeatureFlags.Import.FBX False')
-    require(not assets.does_directory_exist(root),'Use a fresh copy to avoid overwriting /Game/ARing')
+    if assets.does_directory_exist(root):
+        raise RuntimeError('ARing already exists. Keep it and run this builder from a fresh extraction to avoid overwriting your map.')
+    for name in scene['meshes']:
+        file=src/(name+'.fbx')
+        require(b'LayerElementSmoothing' in file.read_bytes(),'Missing smoothing groups in '+file.name)
+    u.log('Ouchverse FBX preflight passed')
     require(levels.new_level(root+'/Observatory'),'Cannot create level')
     materials={k:shader(k,v) for k,v in scene['materials'].items()}
     pieces={}
@@ -127,8 +144,27 @@ def build():
         if lamp!=sun:c.set_editor_property('cast_shadows',False)
         c.set_intensity(intensity)
         c.set_light_color(u.LinearColor(*color,1))
+    # Bounce from the ice field and a broad soft source behind the guests.
+    try:
+        bounce=spawn(u.RectLight,'Ice bounce',forward*165+u.Vector(0,0,180))
+        bounce.set_actor_rotation(u.MathLibrary.find_look_at_rotation(bounce.get_actor_location(),u.Vector(0,0,117)),False)
+        rect=bounce.get_component_by_class(u.RectLightComponent)
+        rect.set_mobility(u.ComponentMobility.MOVABLE)
+        rect.set_editor_property('source_width',230.)
+        rect.set_editor_property('source_height',64.)
+        rect.set_editor_property('cast_shadows',False)
+        rect.set_light_color(u.LinearColor(.58,.76,1.,1.))
+        rect.set_intensity(115.)
+        spawn(u.SphereReflectionCapture,'Habitat reflections',u.Vector(0,0,148))
+    except Exception as exc:
+        u.log_warning('Check ice lighting: '+str(exc))
     require(levels.save_current_level(),'Map save failed')
-    assets.save_directory(root,False,True)
+    require(assets.save_directory(root,False,True),'Failed to save imported assets')
     editor.set_level_viewport_camera_info(cam.get_actor_location(),cam.get_actor_rotation())
     u.log('Observatory assembled with %d meshes'%len(pieces))
-build()
+
+try:
+    build()
+except Exception:
+    u.log_error('Ouchverse build stopped\n'+traceback.format_exc())
+    raise
