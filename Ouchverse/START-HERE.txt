@@ -1,0 +1,20 @@
+Ouchverse • M1 Max desktop study / UE 5.5
+
+The screenshot is a Blender reference. This is editor source. The level is generated on your Mac. It has two seated figures using one base model. Live multiplayer, VR and voice are outside this Mac scene.
+
+1. Extract this whole folder to a writable location, for example ~/Downloads/Ouchverse.
+2. Install full Xcode from Apple for your macOS release. Open it once, complete setup and select it under Settings > Locations > Command Line Tools. Install Metal Toolchain in Components if offered. A separate check in Terminal is available with
+   bash ~/Downloads/Ouchverse/Mac/check.sh
+   This compiles a tiny shader and displays CPU, memory, macOS and available disk space. No personal identifiers are requested. A pass does not certify UE 5.5 compatibility. Budget roughly 150 GB free for the tools, caches and project. Check actual install sizes in the stores.
+3. Install the Epic Games Launcher from https://www.unrealengine.com/download and use Unreal Engine > Library > + to select the latest 5.5 patch offered. Use the Mac editor with core components. Skip optional symbols, sample content and other target platforms for this test.
+4. Launch the editor from Library. In the project browser click Browse and select Ouchverse.uproject. Alternatively with the standard install path, run
+   bash ~/Downloads/Ouchverse/Mac/open.sh
+   If you extracted elsewhere, adjust the paths. No separate Python, Blender, Node, account API keys or headset are required for this project.
+5. Wait for the initial shader compilation. A blank Entry map on first launch is expected. In Tools > Execute Python Script select Content/Python/build_habitat.py in this folder. Let shader compilation and imports finish. Window > Output Log should show Observatory assembled with 29 meshes. Check Content > ARing > Observatory.
+6. In the Outliner right-click Observatory view and choose Pilot. For a first-person view hide the corresponding Guests/East or Guests/West folder and pilot Seat East or Seat West. Stop piloting before moving the editor camera. Right mouse + WASD navigates in perspective. Try Medium scalability and a smaller viewport if needed. The open.sh helper reopens the generated Observatory level.
+7. Optionally run Content/Python/animate_seats.py with Observatory open to try the separate AnimatedDate map. This experimental pass may require adjusting FBX yaw, material slots or floor height. Keep the original Observatory.
+Troubleshooting
+- If Unreal cannot launch or rejects your SDK, first try opening a blank Epic project. Record the first error and the check.sh output. Do not disable macOS protections or downgrade the OS.
+- If only newer engine versions are available, try one on a fresh extracted copy. Its importer APIs may differ. Keep the original zip.
+- The builder deliberately avoids overwriting existing assets. After a partial import, preserve the folder and use a newly extracted copy for a retry. Share the first Python error if import fails.
+- Standard shadows, temporal AA and screen-space reflections replace heavier settings. No Lumen, Nanite, hardware ray tracing, virtual shadow maps or OpenXR are needed. No Unreal Editor or Mac was available in the build environment. Local launch and frame rate remain unverified.

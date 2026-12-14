@@ -1,0 +1,398 @@
+{
+  "materials": {
+    "Champagne": {
+      "color": [
+        0.69,
+        0.41,
+        0.18
+      ],
+      "rough": 0.23,
+      "metal": 0.9,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Carbon": {
+      "color": [
+        0.027,
+        0.037,
+        0.053
+      ],
+      "rough": 0.29,
+      "metal": 0.68,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Velvet": {
+      "color": [
+        0.18,
+        0.016,
+        0.026
+      ],
+      "rough": 0.73,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "BoneChina": {
+      "color": [
+        0.87,
+        0.82,
+        0.74
+      ],
+      "rough": 0.15,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Hull": {
+      "color": [
+        0.78,
+        0.94,
+        1
+      ],
+      "rough": 0.045,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": true
+    },
+    "Crystal": {
+      "color": [
+        0.88,
+        0.96,
+        1
+      ],
+      "rough": 0.05,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": true
+    },
+    "Amber": {
+      "color": [
+        1,
+        0.48,
+        0.16
+      ],
+      "rough": 0.35,
+      "metal": 0,
+      "glow": 6,
+      "image": null,
+      "glass": false
+    },
+    "Flame": {
+      "color": [
+        1,
+        0.49,
+        0.1
+      ],
+      "rough": 0.35,
+      "metal": 0,
+      "glow": 22,
+      "image": null,
+      "glass": false
+    },
+    "Ice": {
+      "color": [
+        0.65,
+        0.77,
+        0.94
+      ],
+      "rough": 0.65,
+      "metal": 0,
+      "glow": 0,
+      "image": "tethys.jpg",
+      "glass": false
+    },
+    "Saturn": {
+      "color": [
+        1,
+        0.79,
+        0.42
+      ],
+      "rough": 0.9,
+      "metal": 0,
+      "glow": 0,
+      "image": "saturn.jpg",
+      "glass": false
+    },
+    "Walnut": {
+      "color": [
+        0.085,
+        0.027,
+        0.014
+      ],
+      "rough": 0.24,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Steel": {
+      "color": [
+        0.8,
+        0.84,
+        0.86
+      ],
+      "rough": 0.17,
+      "metal": 0.94,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Garnet": {
+      "color": [
+        0.125,
+        0.002,
+        0.009
+      ],
+      "rough": 0.12,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Jade": {
+      "color": [
+        0.012,
+        0.095,
+        0.086
+      ],
+      "rough": 0.55,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Midnight": {
+      "color": [
+        0.025,
+        0.032,
+        0.057
+      ],
+      "rough": 0.42,
+      "metal": 0,
+      "glow": 0,
+      "image": null,
+      "glass": false
+    },
+    "Human_body": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_body.png"
+    },
+    "Human_female_casualsuit01": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_female_casualsuit01.png"
+    },
+    "Human_high-poly": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_high-poly.png"
+    },
+    "Human_mindfront_eyebrows_02": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": null
+    },
+    "Human_mindfront_eyelashes_02": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": null
+    },
+    "Human_ponytail01": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_ponytail01.png"
+    },
+    "Human_teeth_base": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_teeth_base.png"
+    },
+    "Human_tongue01": {
+      "color": [
+        0.034,
+        0.017,
+        0.011
+      ],
+      "rough": 0.54,
+      "metal": 0,
+      "glass": false,
+      "glow": 0,
+      "image": "Human_tongue01.png"
+    }
+  },
+  "meshes": {
+    "Carbon": {
+      "material": "Carbon",
+      "faces": 3720
+    },
+    "Champagne": {
+      "material": "Champagne",
+      "faces": 13830
+    },
+    "Amber": {
+      "material": "Amber",
+      "faces": 2880
+    },
+    "Hull": {
+      "material": "Hull",
+      "faces": 4608
+    },
+    "Saturn": {
+      "material": "Saturn",
+      "faces": 4608
+    },
+    "Walnut": {
+      "material": "Walnut",
+      "faces": 450
+    },
+    "Velvet": {
+      "material": "Velvet",
+      "faces": 10116
+    },
+    "BoneChina": {
+      "material": "BoneChina",
+      "faces": 2250
+    },
+    "Steel": {
+      "material": "Steel",
+      "faces": 20232
+    },
+    "Crystal": {
+      "material": "Crystal",
+      "faces": 11016
+    },
+    "Garnet": {
+      "material": "Garnet",
+      "faces": 9216
+    },
+    "Flame": {
+      "material": "Flame",
+      "faces": 13824
+    },
+    "Ice": {
+      "material": "Ice",
+      "faces": 474300
+    },
+    "East_Human_body": {
+      "material": "Human_body",
+      "faces": 21380
+    },
+    "West_Human_body": {
+      "material": "Human_body",
+      "faces": 21380
+    },
+    "East_Jade": {
+      "material": "Jade",
+      "faces": 4236
+    },
+    "West_Midnight": {
+      "material": "Midnight",
+      "faces": 4236
+    },
+    "East_Human_high-poly": {
+      "material": "Human_high-poly",
+      "faces": 2040
+    },
+    "West_Human_high-poly": {
+      "material": "Human_high-poly",
+      "faces": 2040
+    },
+    "East_Human_mindfront_eyebrows_02": {
+      "material": "Human_mindfront_eyebrows_02",
+      "faces": 17622
+    },
+    "West_Human_mindfront_eyebrows_02": {
+      "material": "Human_mindfront_eyebrows_02",
+      "faces": 17622
+    },
+    "East_Human_mindfront_eyelashes_02": {
+      "material": "Human_mindfront_eyelashes_02",
+      "faces": 25488
+    },
+    "West_Human_mindfront_eyelashes_02": {
+      "material": "Human_mindfront_eyelashes_02",
+      "faces": 25488
+    },
+    "East_Human_ponytail01": {
+      "material": "Human_ponytail01",
+      "faces": 5352
+    },
+    "West_Human_ponytail01": {
+      "material": "Human_ponytail01",
+      "faces": 5352
+    },
+    "East_Human_teeth_base": {
+      "material": "Human_teeth_base",
+      "faces": 7120
+    },
+    "West_Human_teeth_base": {
+      "material": "Human_teeth_base",
+      "faces": 7120
+    },
+    "East_Human_tongue01": {
+      "material": "Human_tongue01",
+      "faces": 448
+    },
+    "West_Human_tongue01": {
+      "material": "Human_tongue01",
+      "faces": 448
+    }
+  }
+}

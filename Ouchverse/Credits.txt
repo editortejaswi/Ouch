@@ -1,0 +1,4 @@
+
+NASA 3D Resources Saturn and Tethys maps, https://github.com/nasa/NASA-3D-Resources/tree/master/Images%20and%20Textures . Tethys is a texture proxy for ice. No NASA endorsement is implied.
+
+The seated model is adapted from the CC0 MPFB example by met4citizen, https://github.com/met4citizen/TalkingHead/blob/1563de184c19b310de4b636664d5835e2c74dbba/README.md#L371 . Adaptations include texture resizing, reduced morph targets, seating, wardrobe materials and an idle animation.
